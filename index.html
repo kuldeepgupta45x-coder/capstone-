@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeBridge AI - Emergency Response & Disaster Assistant</title>
+  <meta name="description" content="Intelligent real-time emergency navigation, AI first-aid assistance, shelter finding, and community check-in during natural disasters.">
+  
+  <!-- Typography & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Live Emergency Ticker -->
+  <div class="alert-ticker-container" id="alertTickerContainer">
+    <div class="ticker-label">
+      <svg class="icon animate-pulse" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      LIVE ALERTS
+    </div>
+    <div class="ticker-wrap">
+      <div class="ticker" id="liveTicker">
+        ⚠️ CYCLONE WARNING: Category 3 Storm "HECTOR" approaching Coastline. Evacuation orders active for Sector 4 & 5. | 🚧 ROAD CLOSED: Highway 5 blocked due to flash flood landslide. Use alternate Route B. | 🏥 MEDICAL OUTPOST: Temporary medical camp open at City Gym Shelter. | 🚨 SOS BEACON ACTIVE: 14 active rescue operations in progress.
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 22h20L12 2zM12 9v4M12 17h.01"/></svg>
+          </div>
+          <div class="logo-text">
+            <h2>LifeBridge <span>AI</span></h2>
+            <p>Disaster Assistant</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-view="dashboard" id="nav-dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-view="map-view" id="nav-map">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48v15.12c0 .22.14.42.36.48l5.5 1.9 6-2.1 5.64 1.9c.07.02.13.03.2.03.27 0 .5-.22.5-.5V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+          <span>Map & Radar</span>
+        </a>
+        <a href="#" class="nav-item" data-view="shelters" id="nav-shelters">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span>Safe Shelters</span>
+        </a>
+        <a href="#" class="nav-item" data-view="chatbot" id="nav-chatbot">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+          <span>LifeBridge AI Chat</span>
+        </a>
+        <a href="#" class="nav-item" data-view="guides" id="nav-guides">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+          <span>First Aid & Guides</span>
+        </a>
+        <a href="#" class="nav-item" data-view="supplies" id="nav-supplies">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          <span>Supplies Builder</span>
+        </a>
+        <a href="#" class="nav-item" data-view="community" id="nav-community">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          <span>Community Mark Safe</span>
+        </a>
+        <a href="#" class="nav-item" data-view="contacts" id="nav-contacts">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.57a1 1 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4.03C3.47 3 3 3.47 3 4.02 3 13.39 10.61 21 19.98 21c.54 0 1-.46 1-1.02V16.4c0-.55-.45-1-1-.02z"/></svg>
+          <span>Emergency Contacts</span>
+        </a>
+      </nav>
+
+      <!-- Offline Mode Panel -->
+      <div class="offline-panel">
+        <div class="offline-status-header">
+          <div class="status-indicator-dot online" id="statusIndicatorDot"></div>
+          <span id="statusIndicatorText">SYSTEM ONLINE</span>
+        </div>
+        <div class="offline-switch-container">
+          <label class="switch">
+            <input type="checkbox" id="offlineModeToggle">
+            <span class="slider"></span>
+          </label>
+          <span class="switch-label">Simulate Offline Mode</span>
+        </div>
+        <p class="offline-note">Disables live network sync. Tests local cache capabilities (shelters list, maps, medical guides).</p>
+      </div>
+
+      <div class="sidebar-footer">
+        Track: Agents for Good
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="content-wrapper">
+      
+      <!-- Top Action Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <h1 id="viewTitle">Safety Control Center</h1>
+          <p class="location-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" style="margin-right: 4px;"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Location: <span id="currentLocName">Sector 7 (Coastal Zone)</span>
+          </p>
+        </div>
+        
+        <div class="top-bar-right">
+          <button class="btn btn-danger pulsate" id="sosHeaderBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" style="margin-right: 6px;"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            SOS SIGNAL
+          </button>
+          <button class="btn btn-warning" id="reportIncidentHeaderBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" style="margin-right: 6px;"><path fill="currentColor" d="M12 5.99L19.53 19H4.47L12 5.99M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"/></svg>
+            Report Emergency
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="view-container">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard">
+          
+          <!-- Metrics Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card border-danger">
+              <div class="metric-header">
+                <h3>Active Hazards</h3>
+                <div class="metric-icon danger-bg">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"/></svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <span class="metric-value" id="statsActiveHazards">3</span>
+                <span class="metric-desc text-danger">● High threat severity</span>
+              </div>
+            </div>
+
+            <div class="metric-card border-success">
+              <div class="metric-header">
+                <h3>Safe Shelters</h3>
+                <div class="metric-icon success-bg">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3L2 12h3v8h14v-8h3L12 3zm-2 15v-6h4v6h-4z"/></svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <span class="metric-value" id="statsSafeShelters">5 / 8</span>
+                <span class="metric-desc text-success">● Capacity: 62% filled</span>
+              </div>
+            </div>
+
+            <div class="metric-card border-warning">
+              <div class="metric-header">
+                <h3>Blocked Roads</h3>
+                <div class="metric-icon warning-bg">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-8 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.8-6.1c.3-.3.8-.3 1.1 0l1.1 1.1 1.1-1.1c.3-.3.8-.3 1.1 0s.3.8 0 1.1l-1.1 1.1 1.1 1.1c.3.3.3.8 0 1.1s-.8.3-1.1 0L13 13.2l-1.1 1.1c-.3.3-.8.3-1.1 0s-.3-.8 0-1.1l1.1-1.1-1.1-1.1c-.3-.3-.3-.8 0-1.1z"/></svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <span class="metric-value" id="statsBlockedRoads">2</span>
+                <span class="metric-desc text-warning">● Avoid major arteries</span>
+              </div>
+            </div>
+
+            <div class="metric-card border-primary">
+              <div class="metric-header">
+                <h3>Rescue Requests</h3>
+                <div class="metric-icon primary-bg">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <span class="metric-value" id="statsRescueReqs">14</span>
+                <span class="metric-desc text-primary">● Active dispatch response</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SOS Quick Access Area -->
+          <div class="dashboard-hero-sos">
+            <div class="sos-promo-text">
+              <h2>Immediate Life Threat Emergency?</h2>
+              <p>Press the SOS Distress Button below to instantly broadcast your GPS coordinates to Search & Rescue, ping nearest volunteers, and sound a beacon.</p>
+            </div>
+            <div class="sos-glow-button-container">
+              <button class="sos-glow-btn" id="sosMainBtn">
+                <span class="sos-text">SOS</span>
+                <span class="sos-subtext">Click to Trigger</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mid Section Grid: Map Preview and Alert Feed -->
+          <div class="dashboard-grid">
+            <div class="dashboard-left-card">
+              <div class="card-title-bar">
+                <h3>Interactive Map Snapshot</h3>
+                <button class="btn btn-sm btn-outline-primary" onclick="showView('map-view')">View Large Map</button>
+              </div>
+              <div class="dashboard-map-preview">
+                <canvas id="dashboardMapCanvas"></canvas>
+              </div>
+              <div class="map-legend">
+                <span class="legend-item"><span class="dot red"></span> Hazard</span>
+                <span class="legend-item"><span class="dot blue"></span> Open Shelter</span>
+                <span class="legend-item"><span class="dot green"></span> Safe Route</span>
+                <span class="legend-item"><span class="dot orange"></span> Road Closed</span>
+              </div>
+            </div>
+
+            <div class="dashboard-right-card">
+              <div class="card-title-bar">
+                <h3>Recent Local Incidents</h3>
+                <button class="btn btn-sm btn-outline-danger" onclick="showView('report-incident')">Report New</button>
+              </div>
+              <div class="incident-feed-list" id="dashboardIncidentsFeed">
+                <!-- Javascript will inject items here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Navigation Cards -->
+          <h3 class="section-divider-title">Quick Services Directory</h3>
+          <div class="services-nav-grid">
+            <div class="service-card-link" onclick="showView('shelters')">
+              <div class="service-icon success-bg"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+              <h4>Find Shelter</h4>
+              <p>Locate safe zones, gyms, and halls currently accepting evacuees.</p>
+            </div>
+            <div class="service-card-link" onclick="showView('chatbot')">
+              <div class="service-icon primary-bg"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></div>
+              <h4>LifeBridge Chat</h4>
+              <p>Instant answers to first aid, safety guidelines, and locations.</p>
+            </div>
+            <div class="service-card-link" onclick="showView('guides')">
+              <div class="service-icon danger-bg"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg></div>
+              <h4>First Aid Guides</h4>
+              <p>Step-by-step instructions for emergency medical treatment.</p>
+            </div>
+            <div class="service-card-link" onclick="showView('supplies')">
+              <div class="service-icon warning-bg"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg></div>
+              <h4>Supplies Checklist</h4>
+              <p>Make sure you have necessary water, food, power, and medical kits.</p>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- 2. LARGE MAP & RADAR VIEW -->
+        <section class="view" id="view-map-view">
+          <div class="map-view-layout">
+            <!-- Sidebar controls for map -->
+            <div class="map-sidebar">
+              <h3>Map Settings</h3>
+              
+              <div class="control-group">
+                <label class="control-label">Radar Layer</label>
+                <div class="toggle-control-item">
+                  <span>Weather Radar (Simulated Storm)</span>
+                  <label class="switch">
+                    <input type="checkbox" id="toggleWeatherRadar" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Visible Elements</label>
+                <label class="checkbox-container">
+                  <input type="checkbox" id="toggleShowShelters" checked>
+                  <span class="checkmark"></span> Safe Shelters
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" id="toggleShowRoads" checked>
+                  <span class="checkmark"></span> Evacuation Roads
+                </label>
+                <label class="checkbox-container">
+                  <input type="checkbox" id="toggleShowHazards" checked>
+                  <span class="checkmark"></span> Active Hazard Pins
+                </label>
+              </div>
+
+              <div class="map-help-text">
+                <p>💡 <strong>Tip:</strong> Click on any element (shelter marker, hazard zone, or road segment) on the map viewport to display real-time statuses and details below.</p>
+              </div>
+
+              <div class="map-detail-card" id="mapDetailPanel">
+                <h4 id="mapDetailTitle">Selected Element</h4>
+                <div id="mapDetailContent">
+                  <p class="placeholder-text">Click an item on the map to display capacity, status, road safety indexes, or emergency details here.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Map Viewport -->
+            <div class="map-viewport-wrapper">
+              <canvas id="largeMapCanvas"></canvas>
+              <div class="map-controls">
+                <button class="map-btn" id="btnZoomIn" title="Zoom In">+</button>
+                <button class="map-btn" id="btnZoomOut" title="Zoom Out">-</button>
+                <button class="map-btn" id="btnResetMap" title="Reset View">⟲</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SAFE SHELTERS VIEW -->
+        <section class="view" id="view-shelters">
+          
+          <!-- Filter Bar -->
+          <div class="filter-bar">
+            <div class="search-input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" id="shelterSearchInput" placeholder="Search shelters by name, neighborhood...">
+            </div>
+            
+            <div class="filters-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="filterShelterOnlyAvailable">
+                <span class="checkmark"></span> Space Available
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" id="filterShelterMedical">
+                <span class="checkmark"></span> Medical Aid
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" id="filterShelterPets">
+                <span class="checkmark"></span> Pet Friendly
+              </label>
+            </div>
+          </div>
+
+          <!-- Shelters Cards Grid -->
+          <div class="shelters-grid" id="sheltersListContainer">
+            <!-- JavaScript dynamically renders shelter cards here -->
+          </div>
+        </section>
+
+        <!-- 4. CHATBOT VIEW -->
+        <section class="view" id="view-chatbot">
+          <div class="chatbot-container">
+            <div class="chat-header">
+              <div class="chat-agent-info">
+                <div class="agent-avatar">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <div>
+                  <h4>LifeBridge Response AI</h4>
+                  <p class="status-online">● Online & Ready (Caches Offline)</p>
+                </div>
+              </div>
+              <button class="btn btn-sm btn-outline-danger" id="btnClearChat">Clear Conversation</button>
+            </div>
+            
+            <!-- Chat Logs -->
+            <div class="chat-logs" id="chatLogs">
+              <div class="chat-message agent">
+                <div class="message-bubble">
+                  Hello! I am the LifeBridge AI Disaster Assistant. If cellular towers go offline, I still run locally on cached data to help you.
+                  <br><br>
+                  How can I help you today? You can ask me about:
+                  <ul>
+                    <li><strong>Shelters</strong> (e.g. "Where is the closest shelter?")</li>
+                    <li><strong>First Aid</strong> (e.g. "How do I perform CPR?" or "Stop bleeding")</li>
+                    <li><strong>Road Blocks</strong> (e.g. "Is Route A blocked?")</li>
+                    <li><strong>Disaster Tips</strong> (e.g. "Cyclone preparations")</li>
+                  </ul>
+                </div>
+                <span class="message-time">10:00 AM</span>
+              </div>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="chat-suggestions">
+              <button class="suggestion-chip" data-query="Find nearest open shelter">📍 Closest Shelter</button>
+              <button class="suggestion-chip" data-query="How to stop severe bleeding">🩹 Stop Bleeding</button>
+              <button class="suggestion-chip" data-query="Which roads are blocked?">🚧 Blocked Roads</button>
+              <button class="suggestion-chip" data-query="CPR instructions step by step">🫀 Perform CPR</button>
+            </div>
+
+            <!-- Chat Input Bar -->
+            <div class="chat-input-bar">
+              <input type="text" id="chatInputField" placeholder="Type your disaster query or ask for help...">
+              <button class="btn btn-primary" id="btnSendChat">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. MEDICAL GUIDES & FIRST AID -->
+        <section class="view" id="view-guides">
+          <div class="guides-layout">
+            <!-- Sidebar guides selectors -->
+            <div class="guides-sidebar">
+              <h3>Survival Playbooks</h3>
+              <ul class="guide-list-selector">
+                <li class="active" data-guide="guide-first-aid">First Aid & Traumas</li>
+                <li data-guide="guide-flood">Flood Survival Rules</li>
+                <li data-guide="guide-cyclone">Cyclone / Hurricane Storms</li>
+                <li data-guide="guide-earthquake">Earthquake Procedures</li>
+                <li data-guide="guide-cpr">CPR Reference Card</li>
+              </ul>
+            </div>
+
+            <!-- Guides content wrapper -->
+            <div class="guides-content-panel">
+              
+              <!-- GUIDE: FIRST AID -->
+              <div class="guide-detail-view active" id="guide-first-aid">
+                <h2>First Aid & Trauma Management</h2>
+                <p class="guide-subtitle">Critical initial steps before medical teams arrive.</p>
+
+                <div class="accordion-item">
+                  <h4 class="accordion-trigger">1. Severe Bleeding Control</h4>
+                  <div class="accordion-content">
+                    <ol>
+                      <li><strong>Apply Direct Pressure:</strong> Place a clean cloth, bandage, or clothing directly over the wound. Push down firmly with both hands.</li>
+                      <li><strong>Elevate:</strong> If possible, raise the wounded limb above the level of the heart to slow blood flow.</li>
+                      <li><strong>Tourniquet (Last Resort for Extremities):</strong> If pressure does not stop the bleeding, tie a cloth/band tightly 2-3 inches above the wound. Note the exact time applied.</li>
+                      <li><strong>Do NOT Remove Clotted Cloth:</strong> If blood seeps through, place another clean layer directly on top. Do not peel the original cloth off as it breaks clots.</li>
+                    </ol>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h4 class="accordion-trigger">2. Fractures & Broken Bones</h4>
+                  <div class="accordion-content">
+                    <ol>
+                      <li><strong>Immobilize:</strong> Keep the broken limb completely still. Do not try to realign the bone.</li>
+                      <li><strong>Splinting:</strong> Apply rigid support (rolled newspapers, wood boards, tree branches) along the joint above and below the fracture. Secure it with bandages or tape.</li>
+                      <li><strong>Cold Pack:</strong> Apply ice wrapped in a cloth to reduce swelling.</li>
+                      <li><strong>Open Fractures:</strong> If bone breaks the skin, cover gently with sterile dressing. Do not attempt to push it back in.</li>
+                    </ol>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h4 class="accordion-trigger">3. Burns Treatment</h4>
+                  <div class="accordion-content">
+                    <ol>
+                      <li><strong>Cool the Burn:</strong> Run cool (not cold/ice) water over the burned area for 10-15 minutes.</li>
+                      <li><strong>Protect:</strong> Cover loosely with a clean, dry, non-stick bandage or plastic wrap.</li>
+                      <li><strong>Do NOT pop blisters:</strong> Opening blisters increases infection risk.</li>
+                      <li><strong>Avoid Ointments:</strong> Do not apply butter, oil, or toothpastes to severe burns, as this traps heat.</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+              <!-- GUIDE: FLOOD -->
+              <div class="guide-detail-view" id="guide-flood">
+                <h2>Flood & Flash Flood Survival Rules</h2>
+                <p class="guide-subtitle">Crucial guidelines for rising water emergencies.</p>
+                <div class="alert-box danger-border">
+                  <strong>⚠️ Rule #1:</strong> Never walk or drive through moving water. Just 6 inches of moving water can knock you down, and 12 inches can sweep a vehicle away.
+                </div>
+                <ul>
+                  <li><strong>Move to Higher Ground:</strong> If flash flood alerts trigger, seek elevated floors instantly. Do not wait for instructions.</li>
+                  <li><strong>Avoid Basements:</strong> Do not seek shelter in basements or lower levels. You risk being trapped by fast-rising blockages.</li>
+                  <li><strong>Utility Safety:</strong> Turn off main power breakers and gas valves if you suspect water will enter your house. Avoid touching electrical switches while standing in water.</li>
+                  <li><strong>Contaminated Water:</strong> Assume all flood water contains sewage, chemicals, and electrical currents. Do not wade.</li>
+                </ul>
+              </div>
+
+              <!-- GUIDE: CYCLONE -->
+              <div class="guide-detail-view" id="guide-cyclone">
+                <h2>Cyclone & Hurricane Protocols</h2>
+                <p class="guide-subtitle">Securing shelter and handling high-velocity wind zones.</p>
+                <ol>
+                  <li><strong>Reinforce Openings:</strong> Secure doors, windows, and board up glass windows if possible. Close interior doors to isolate wind pressures.</li>
+                  <li><strong>Stay Indoors:</strong> Never venture out during the storm. Even if the wind stops suddenly, you might be in the "Eye of the Storm"—violent winds will return quickly from the opposite direction.</li>
+                  <li><strong>Designated Safe Room:</strong> Take refuge in an interior room (bathroom, hallway, closet) on the lowest floor, away from window structures.</li>
+                  <li><strong>Disaster Kit:</strong> Keep your pre-packed water, dry rations, emergency radio, and flashlights inside your safe room.</li>
+                </ol>
+              </div>
+
+              <!-- GUIDE: EARTHQUAKE -->
+              <div class="guide-detail-view" id="guide-earthquake">
+                <h2>Earthquake Procedures (Drop, Cover, Hold)</h2>
+                <p class="guide-subtitle">Immediate response tactics during structural tremors.</p>
+                <div class="emergency-steps-grid">
+                  <div class="step-icon-card">
+                    <h4>1. DROP</h4>
+                    <p>Drop down onto your hands and knees. This prevents you from being knocked over by ground shaking.</p>
+                  </div>
+                  <div class="step-icon-card">
+                    <h4>2. COVER</h4>
+                    <p>Cover your head and neck under a sturdy desk or table. If no cover is nearby, crawl next to an interior wall.</p>
+                  </div>
+                  <div class="step-icon-card">
+                    <h4>3. HOLD ON</h4>
+                    <p>Hold on to your shelter until the shaking stops. Be prepared to move with your shelter if it shifts.</p>
+                  </div>
+                </div>
+                <div class="alert-box warning-border" style="margin-top: 20px;">
+                  <strong>⚠️ Elevators:</strong> NEVER use elevator systems during or immediately after an earthquake. Stairwells should be checked for damage before exit.
+                </div>
+              </div>
+
+              <!-- GUIDE: CPR -->
+              <div class="guide-detail-view" id="guide-cpr">
+                <h2>Cardiopulmonary Resuscitation (CPR) - Adults</h2>
+                <p class="guide-subtitle">Immediate emergency procedure for cardiac arrest.</p>
+                <div class="cpr-flow">
+                  <div class="cpr-step">
+                    <span class="step-num">1</span>
+                    <div>
+                      <strong>Assess Responsiveness:</strong> Shake the victim gently and shout "Are you okay?". Check for normal breathing. If unresponsive, call 911 / emergency contact immediately.
+                    </div>
+                  </div>
+                  <div class="cpr-step">
+                    <span class="step-num">2</span>
+                    <div>
+                      <strong>Position Hands:</strong> Place the heel of one hand in the center of the victim's chest (on the breastbone). Place your other hand directly on top, interlocking fingers. Keep elbows locked.
+                    </div>
+                  </div>
+                  <div class="cpr-step">
+                    <span class="step-num">3</span>
+                    <div>
+                      <strong>Compressions:</strong> Push hard and fast. Depress chest at least 2 inches at a rate of 100 to 120 compressions per minute (e.g., to the beat of the song "Staying Alive"). Allow the chest to fully recoil.
+                    </div>
+                  </div>
+                  <div class="cpr-step">
+                    <span class="step-num">4</span>
+                    <div>
+                      <strong>Rescue Breaths:</strong> If trained, tilt the head back, lift the chin, pinch the nose, and deliver 2 rescue breaths after every 30 compressions. If untrained, perform **Hands-Only CPR** (continuous compressions).
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. SUPPLIES CHECKLIST BUILDER -->
+        <section class="view" id="view-supplies">
+          <div class="supplies-layout">
+            <div class="supplies-config-panel">
+              <h3>Emergency Kit Builder</h3>
+              <p>Select your disaster context to load recommended emergency supplies lists. Local storage automatically keeps items saved.</p>
+              
+              <div class="disaster-preset-selector">
+                <button class="btn preset-btn active" id="btnPresetCyclone" data-preset="cyclone">Cyclone Kit</button>
+                <button class="btn preset-btn" id="btnPresetFlood" data-preset="flood">Flood Evac Pack</button>
+                <button class="btn preset-btn" id="btnPresetEarthquake" data-preset="earthquake">Earthquake Stay Kit</button>
+              </div>
+
+              <div class="readiness-gauge-card">
+                <h4>Your Readiness Level</h4>
+                <div class="gauge-bar-container">
+                  <div class="gauge-fill" id="readinessGaugeFill" style="width: 0%;"></div>
+                </div>
+                <div class="gauge-labels">
+                  <span id="readinessGaugeText">0% Packed</span>
+                  <span id="readinessFractionText">0/0 Items</span>
+                </div>
+              </div>
+
+              <!-- Custom item adder -->
+              <div class="custom-item-form">
+                <h4>Add Custom Supplies</h4>
+                <div class="input-inline-btn">
+                  <input type="text" id="customSupplyItemInput" placeholder="e.g. Insulin, Pet Kibble...">
+                  <button class="btn btn-primary" id="btnAddCustomSupply">Add</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="checklist-display-panel">
+              <div class="checklist-header">
+                <h3 id="currentKitName">Cyclone Kit Checklist</h3>
+                <button class="btn btn-sm btn-outline-warning" id="btnResetChecklist">Reset Pack</button>
+              </div>
+              <div class="checklist-items-list" id="suppliesChecklistContainer">
+                <!-- Checklist items injected dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. COMMUNITY PORTAL (MARK SAFE) -->
+        <section class="view" id="view-community">
+          <div class="community-portal-layout">
+            
+            <!-- Left Side: Registration form -->
+            <div class="community-left">
+              <div class="glass-card">
+                <h3>Mark Yourself / Family Safe</h3>
+                <p>Register your current status so rescue authorities, friends, and family know your safety level and coordinates.</p>
+                
+                <form id="markSafeForm" class="standard-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="safeName">Full Name *</label>
+                      <input type="text" id="safeName" required placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                      <label for="safePhone">Phone Number *</label>
+                      <input type="tel" id="safePhone" required placeholder="e.g. 555-0199">
+                    </div>
+                  </div>
+                  
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="safeLocation">Current Safe Location *</label>
+                      <input type="text" id="safeLocation" required placeholder="e.g. Sector 4 High School Shelter">
+                    </div>
+                    <div class="form-group">
+                      <label for="safeStatus">Safety Status *</label>
+                      <select id="safeStatus" required>
+                        <option value="Safe - No help needed">🟢 Safe - No help needed</option>
+                        <option value="Safe - Requires Supplies">🟡 Safe - Requires Supplies</option>
+                        <option value="Unsafe - Seek Rescue assistance">🔴 Unsafe - Seek Rescue assistance</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="safeNotes">Notes (Medical needs, family members with you)</label>
+                    <textarea id="safeNotes" rows="3" placeholder="e.g. Sheltered with elderly mother. Need insulin refilled."></textarea>
+                  </div>
+
+                  <button type="submit" class="btn btn-success btn-block" id="btnSubmitMarkSafe">Submit Safe Check-In</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right Side: Search and list -->
+            <div class="community-right">
+              <div class="glass-card">
+                <h3>Search Safe Check-Ins</h3>
+                <p>Look up family members or friends to confirm they have checked in as safe.</p>
+                
+                <div class="search-input-wrapper" style="margin-bottom: 20px;">
+                  <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                  <input type="text" id="communitySearchInput" placeholder="Search by name or phone...">
+                </div>
+
+                <div class="community-results-container" id="communityResultsList">
+                  <!-- JS injected check-ins -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 8. EMERGENCY CONTACTS -->
+        <section class="view" id="view-contacts">
+          <div class="contacts-grid">
+            
+            <div class="contact-card critical-bg">
+              <div class="contact-header">
+                <div>
+                  <h3>National SOS Hotlines</h3>
+                  <p class="tag danger-tag">24/7 National Dispatch</p>
+                </div>
+                <div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.57a1 1 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4.03C3.47 3 3 3.47 3 4.02 3 13.39 10.61 21 19.98 21c.54 0 1-.46 1-1.02V16.4c0-.55-.45-1-1-.02z"/></svg></div>
+              </div>
+              <div class="contact-numbers">
+                <div class="number-row">
+                  <span>General Emergency:</span>
+                  <a href="tel:911" class="tel-number">911 / 112</a>
+                </div>
+                <div class="number-row">
+                  <span>Disaster Response:</span>
+                  <a href="tel:108" class="tel-number">108</a>
+                </div>
+                <div class="number-row">
+                  <span>Coast Guard / Rescue:</span>
+                  <a href="tel:1091" class="tel-number">1091</a>
+                </div>
+              </div>
+              <div class="contact-footer">
+                <span class="warning-text">⚠️ Satellite connections override standard cell blocks. Keep repeating calls.</span>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-header">
+                <div>
+                  <h3>Sector 7 Local Dispatch</h3>
+                  <p class="tag info-tag">Regional Command Center</p>
+                </div>
+                <div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+              </div>
+              <div class="contact-numbers">
+                <div class="number-row">
+                  <span>Command Center:</span>
+                  <a href="tel:5550190" class="tel-number">555-0190</a>
+                </div>
+                <div class="number-row">
+                  <span>Sector 7 Ambulance:</span>
+                  <a href="tel:5550192" class="tel-number">555-0192</a>
+                </div>
+                <div class="number-row">
+                  <span>Sector 7 Shelter Duty Officer:</span>
+                  <a href="tel:5550195" class="tel-number">555-0195</a>
+                </div>
+              </div>
+              <p class="offline-note" style="margin-top: 15px;">Local radio band frequency: **VHF Channel 16 (156.8 MHz)**</p>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-header">
+                <div>
+                  <h3>Medical & Health Outposts</h3>
+                  <p class="tag success-tag">Hospitals & Trauma Centers</p>
+                </div>
+                <div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 10.5h-5.5V5h-3v5.5H5v3h5.5V19h3v-5.5H19v-3z"/></svg></div>
+              </div>
+              <div class="contact-numbers">
+                <div class="number-row">
+                  <span>District Red Cross:</span>
+                  <a href="tel:5550210" class="tel-number">555-0210</a>
+                </div>
+                <div class="number-row">
+                  <span>City Gym Shelter Clinic:</span>
+                  <a href="tel:5550222" class="tel-number">555-0222 (Ext. 4)</a>
+                </div>
+                <div class="number-row">
+                  <span>Epidemic Alert Line:</span>
+                  <a href="tel:5550299" class="tel-number">555-0299</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-header">
+                <div>
+                  <h3>Volunteer Networks</h3>
+                  <p class="tag secondary-tag">Ham Radio & Food Ops</p>
+                </div>
+                <div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+              </div>
+              <div class="contact-numbers">
+                <div class="number-row">
+                  <span>Amateur Radio Emergency:</span>
+                  <span class="tel-number">VU2REC (Repeater)</span>
+                </div>
+                <div class="number-row">
+                  <span>Community Kitchen Coord:</span>
+                  <a href="tel:5558831" class="tel-number">555-8831</a>
+                </div>
+                <div class="number-row">
+                  <span>Volunteer Dispatch:</span>
+                  <a href="tel:5558800" class="tel-number">555-8800</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 9. REPORT INCIDENT (FORM) -->
+        <section class="view" id="view-report-incident">
+          <div class="report-incident-wrapper">
+            <div class="glass-card max-width-md">
+              <h2>Report Hazard / Evacuation Road Blockage</h2>
+              <p>Your report will be automatically vetted by LifeBridge AI, added to the active hazards list, mapped on the emergency coordinates system, and broadcasted to local authorities.</p>
+              
+              <form id="reportIncidentForm" class="standard-form">
+                <div class="form-group">
+                  <label for="incidentTitle">Incident Title *</label>
+                  <input type="text" id="incidentTitle" required placeholder="e.g. Flash Flood on Bridge Road, Downed High Voltage Wires">
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="incidentType">Incident Category *</label>
+                    <select id="incidentType" required>
+                      <option value="Flood">🌊 Flooding / Rising Waters</option>
+                      <option value="Road Block">🚧 Road Closure / Landslide / Obstruction</option>
+                      <option value="Fire">🔥 Fire Outbreak</option>
+                      <option value="Medical">🏥 Medical Emergency (Injuries)</option>
+                      <option value="Other">🚨 Hazard / Threat (Powerlines, Gas Leak)</option>
+                    </select>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="incidentSeverity">Severity Level *</label>
+                    <select id="incidentSeverity" required>
+                      <option value="High" class="text-danger">🔴 Critical (Immediate Danger)</option>
+                      <option value="Medium" class="text-warning">🟡 Moderate (Impending Threat)</option>
+                      <option value="Low" class="text-success">🟢 Minor (Caution Required)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="incidentLocName">Location Name / Nearest Landmark *</label>
+                    <input type="text" id="incidentLocName" required placeholder="e.g. Sector 4 Bridge, Near Post Office">
+                  </div>
+                  <div class="form-group">
+                    <label for="incidentCoordinates">Simulated Map Position (Click map or use default)</label>
+                    <select id="incidentCoordinates">
+                      <option value="200,150">📍 Sector 4 (West Shore)</option>
+                      <option value="350,220">📍 Sector 5 (Central Business District)</option>
+                      <option value="500,120">📍 Sector 2 (North Heights)</option>
+                      <option value="150,300">📍 Sector 8 (South Beach)</option>
+                      <option value="580,290">📍 Sector 1 (East Outpost)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="incidentDescription">Detailed Description *</label>
+                  <textarea id="incidentDescription" rows="4" required placeholder="Provide detail. e.g. 'Three powerlines down blocking two lanes of traffic. Water is 2 feet deep and rising. Emergency services have not arrived.'"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>Simulated Photo Upload (Optional)</label>
+                  <div class="mock-upload-zone" id="mockUploadZone">
+                    <svg viewBox="0 0 24 24" width="36" height="36" style="margin-bottom: 8px;"><path fill="currentColor" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                    <span>Click or Drag photo to simulate upload</span>
+                    <input type="file" id="mockFileInput" style="display: none;" accept="image/*">
+                    <div id="mockUploadPreview" style="margin-top: 10px; display: none;">
+                      <span class="tag success-tag">Photo attached successfully</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-warning btn-block" id="btnSubmitIncident">Submit Emergency Report</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- SOS COUNTDOWN OVERLAY MODAL -->
+  <div class="sos-modal-overlay" id="sosModal">
+    <div class="sos-modal-card">
+      <div class="sos-alert-ring">
+        <svg viewBox="0 0 100 100" width="100" height="100">
+          <circle cx="50" cy="50" r="45" class="circle-bg" />
+          <circle cx="50" cy="50" r="45" class="circle-fill" id="sosCircularProgress" />
+        </svg>
+        <span class="countdown-number" id="sosCountdownNum">5</span>
+      </div>
+      <h2>BROADCASTING SOS BEACON</h2>
+      <p>Initiating rescue distress signal to all active search squads, emergency services, and community responders.</p>
+      <div class="modal-location-info">
+        <span>📍 Coordinates: <strong>45.3908° N, 122.3812° W</strong></span>
+        <span>📶 Connection Type: <strong>Satellite Emergency Override</strong></span>
+      </div>
+      <button class="btn btn-danger btn-block btn-lg" id="btnCancelSos">CANCEL SIGNAL</button>
+    </div>
+  </div>
+
+  <!-- GLOBAL NOTIFICATION TOAST -->
+  <div class="toast-notification" id="toastNotification">
+    <div class="toast-content">
+      <div class="toast-icon-wrap" id="toastIcon">⚠️</div>
+      <div class="toast-text">
+        <strong id="toastTitle">System Notification</strong>
+        <p id="toastMessage">An alert has occurred.</p>
+      </div>
+    </div>
+  </div>
+
+  <audio id="sirenAudio" loop style="display: none;"></audio>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
